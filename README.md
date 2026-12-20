@@ -75,3 +75,10 @@ le FFA n'est donc pas impacté. Pas de portail pendant une partie FK en cours (s
 - **Pose de blocs** : hors de sa base, uniquement TNT, torches, panneaux, seaux d'eau/lave (pas d'eau/lave chez l'ennemi).
   Dans une base ennemie : on ne casse rien à la main, on y pose seulement TNT (à partir des assauts), torches, panneaux.
 - **Perles de l'Ender** interdites pour entrer dans une base ennemie.
+
+## Grottes façon FK
+La map générée contient un réseau de grottes (profondeur ~35 blocs) : tunnels qui relient TOUTES les bases entre elles
+et à l'arène (anneau + liaisons vers le centre), grande caverne sous chaque base, petites poches naturelles,
+et 8 rampes d'entrée en surface (`/fk map caves` donne leurs coordonnées).
+Les grottes n'existent que dans les chunks générés APRÈS cette version : pour les avoir, supprimer le dossier de la map
+(ex. `andhora_violette`) puis refaire `/fk map generate`.

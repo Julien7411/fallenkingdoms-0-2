@@ -19,7 +19,7 @@ public class FkPopulator extends BlockPopulator {
             int x = bx + 2 + rnd.nextInt(12);
             int z = bz + 2 + rnd.nextInt(12);
             int h = FkTerrain.height(x, z);
-            if (h <= FkTerrain.SEA + 1 || h > 88 || FkTerrain.nearSite(x, z, 30)) continue;
+            if (h <= FkTerrain.SEA + 1 || h > 88 || FkTerrain.nearSite(x, z, 30) || FkCaves.isCave(x, h, z)) continue;
             if (rnd.nextInt(3) == 0) continue;
             tree(region, rnd, x, h + 1, z);
         }
@@ -28,7 +28,7 @@ public class FkPopulator extends BlockPopulator {
             int x = bx + rnd.nextInt(16);
             int z = bz + rnd.nextInt(16);
             int h = FkTerrain.height(x, z);
-            if (h <= FkTerrain.SEA + 1 || h > 88) continue;
+            if (h <= FkTerrain.SEA + 1 || h > 88 || FkCaves.isCave(x, h, z)) continue;
             int y = h + 1;
             if (!region.isInRegion(x, y, z) || region.getType(x, y, z) != Material.AIR) continue;
             int r = rnd.nextInt(10);

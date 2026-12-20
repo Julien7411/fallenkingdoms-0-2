@@ -176,6 +176,10 @@ public class FkCommand implements CommandExecutor, TabCompleter {
                                 + ", salles des coffres, cœurs et arène enregistrés.");
                         msg(sender, "§7Faites /fk map tp puis /fk random et /fk start.");
                     }
+                    case "caves" -> {
+                        msg(sender, "§6Entrées des grottes §7(rampes vers le réseau qui relie toutes les bases) :");
+                        for (int[] e : FkCaves.entrances()) msg(sender, "§7- x=" + e[0] + "  z=" + e[1]);
+                    }
                     case "tp" -> {
                         if (!(sender instanceof Player p)) { msg(sender, "§cJoueur uniquement."); return true; }
                         if (w == null) { msg(sender, "§cMap non chargée (voir /fk map)."); return true; }
@@ -315,7 +319,7 @@ public class FkCommand implements CommandExecutor, TabCompleter {
                 case "join", "setbase", "setheart", "addchest", "clearchests" -> out.addAll(game.kingdoms.keySet());
                 case "random" -> out.addAll(List.of("2", "3", "4"));
                 case "mode", "start" -> out.addAll(List.of("normal", "rapide"));
-                case "map" -> out.addAll(List.of("generate", "rebuild", "tp", "border", "center", "status"));
+                case "map" -> out.addAll(List.of("generate", "rebuild", "caves", "tp", "border", "center", "status"));
                 case "portal" -> out.addAll(List.of("set", "remove"));
                 case "add", "kick" -> Bukkit.getOnlinePlayers().forEach(p -> out.add(p.getName()));
                 default -> { }

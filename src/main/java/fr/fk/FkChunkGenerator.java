@@ -27,6 +27,7 @@ public class FkChunkGenerator extends ChunkGenerator {
                 Material sub = beach ? Material.SAND : rock ? Material.STONE : Material.DIRT;
                 data.setBlock(x, minY, z, Material.BEDROCK);
                 for (int y = minY + 1; y <= h; y++) {
+                    if (FkCaves.isCave(wx, y, wz)) continue; // grotte : on laisse de l'air
                     Material m;
                     if (y == h) m = surf;
                     else if (y >= h - 3) m = sub;
